@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-mist: #f1f6ef;
+  --color-leaf: #e3eedf;
+  --color-sage: #cfe0cf;
+  --color-pine: #14342b;
+  --color-moss: #2f6b50;
+  --color-soft: #456055;
+  --color-marigold: #f2a93b;
+  --color-honey: #fbe3b0;
+  --color-wicker: #b9731f;
+  --color-berry: #8e3b5a;
+  --color-blush: #f6dce3;
+  --color-lake: #2c5f7a;
+  --color-sky: #cfe3ee;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-mist);
+  color: var(--color-pine);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--color-lake);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--color-honey); }
+
+input[type="range"] { accent-color: var(--color-moss); }
+
+/* The one orchestrated moment: yield falling from the tree into the creator's basket. */
+@keyframes fruit-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--dx)); }
+}
+@keyframes fruit-y {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(var(--dy)); opacity: 0; }
+}
+.fruit-x { animation: fruit-x 3.4s linear infinite; }
+.fruit-y { animation: fruit-y 3.4s cubic-bezier(0.45, 0, 0.9, 0.7) infinite; }
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.pop { transform-box: fill-box; transform-origin: center; animation: pop 0.35s ease-out both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s ease-out both; }
+
+dialog::backdrop { background: rgb(20 52 43 / 0.55); }
+dialog[open] { animation: rise 0.25s ease-out both; }
+
+details summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fruit-x, .fruit-y, .rise, .pop, dialog[open] { animation: none; }
+  .fruit-x { display: none; }
 }
